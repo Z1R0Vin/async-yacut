@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block title %}Загрузка файлов - YaCut{% endblock %}
+
+{% block content %}
+<main>
+  <section class="container my-5 px-4">
+    <h2 class="text-center">Загрузка файлов на Яндекс Диск</h2>
+    <p class="text-center my-4">Выберите один или несколько файлов для загрузки</p>
+
+    <div class="row my-4">
+      <div class="col-sm-3"></div>
+      <div class="col-sm-6">
+        <form method="POST" enctype="multipart/form-data" novalidate>
+          {{ form.csrf_token }}
+          <div class="form-group mb-4">
+            {{ form.files(class="form-control", multiple=True) }}
+            <p>
+              {% for error in form.files.errors %}
+                <span style="color:red">{{ error }}</span>
+              {% endfor %}
+            </p>
+          </div>
+          {{ form.submit(class="btn btn-primary") }}
+        </form>
+      </div>
+      <div class="col-sm-3"></div>
+    </div>
+
+    <!-- Таблица с результатами загрузки -->
+    {% if uploaded_files %}
+    <div class="row mt-5">
+      <div class="col-sm-2"></div>
+      <div class="col-sm-8">
+        <h4 class="text-center mb-3">Загруженные файлы:</h4>
+        <table class="table table-bordered table-striped">
+          <thead class="thead-light">
+            <tr>
+              <th>Имя файла</th>
+              <th>Короткая ссылка для скачивания</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for file in uploaded_files %}
+            <tr>
+              <td>{{ file.filename }}</td>
+              <td><a href="{{ file.short_link }}" target="_blank">{{ file.short_link }}</a></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div class="col-sm-2"></div>
+    </div>
+    {% endif %}
+
+  </section>
+</main>
+{% endblock %}
