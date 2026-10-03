@@ -24,7 +24,7 @@ async def upload_file_to_yandex_disk(file_bytes, filename):
     api_host = 'https://cloud-api.yandex.net/v1'
     headers = {'Authorization': f'OAuth {token}'}
     # Префикс app:/ указывает на изолированную папку приложения на Я.DISC
-    disk_path = f'app:/{filename}'
+    disk_path = 'app:/' + filename
 
     async with aiohttp.ClientSession(headers=headers) as session:
         upload_request_url = f'{api_host}/disk/resources/upload'
